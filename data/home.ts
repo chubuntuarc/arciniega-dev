@@ -2,10 +2,9 @@ export const site = {
   name: "Jesus Arciniega",
   title: "Senior Frontend / Full-stack Software Engineer",
   location: "Chihuahua, Mexico",
-  email: "jesus@arciniega.dev",
   url: "https://arciniega.dev",
   github: "https://github.com/chubuntuarc",
-  linkedin: "https://www.linkedin.com/in/jesusarciniega/",
+  linkedin: "https://linkedin.com/in/jesusarciniega",
   description:
     "Senior Frontend and Full-stack Software Engineer in Chihuahua, Mexico. 10+ years building Shopify, React, Next.js, and TypeScript products for US and remote teams.",
 };

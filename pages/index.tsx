@@ -22,7 +22,6 @@ const personJsonLd = {
   "@type": "Person",
   name: site.name,
   url: site.url,
-  email: `mailto:${site.email}`,
   jobTitle: site.title,
   address: {
     "@type": "PostalAddress",
@@ -89,7 +88,12 @@ const Home = () => {
             of storefront, app, and full-stack work for US and remote teams.
           </p>
           <div className={styles.ctaRow}>
-            <a className={styles.primaryCta} href={`mailto:${site.email}`}>
+            <a
+              className={styles.primaryCta}
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Contact
             </a>
             <a className={styles.secondaryCta} href="#work">
@@ -106,9 +110,6 @@ const Home = () => {
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn
               </a>
-            </li>
-            <li>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
             </li>
           </ul>
         </section>
@@ -282,9 +283,6 @@ const Home = () => {
             product engineering work with US and remote teams.
           </p>
           <ul className={styles.footerLinks}>
-            <li>
-              <a href={`mailto:${site.email}`}>{site.email}</a>
-            </li>
             <li>
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn
