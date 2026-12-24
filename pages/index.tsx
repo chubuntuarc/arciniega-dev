@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Inter } from "next/font/google";
 import {
   brands,
+  btpSites,
   experience,
   featuredWork,
   moreProjects,
@@ -36,6 +37,18 @@ const personJsonLd = {
   sameAs: [site.github, site.linkedin],
 };
 
+const sitesJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Websites built at Black Tiger Partners",
+  itemListElement: btpSites.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.name,
+    url: item.href,
+  })),
+};
+
 const Home = () => {
   return (
     <div
@@ -59,6 +72,10 @@ const Home = () => {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(sitesJsonLd) }}
         />
       </Head>
 
@@ -184,6 +201,56 @@ const Home = () => {
               </article>
             ))}
           </div>
+        </section>
+
+        <section
+          className={styles.section}
+          id="btp-sites"
+          aria-labelledby="btp-sites-heading"
+        >
+          <h2 id="btp-sites-heading">Websites built at Black Tiger Partners</h2>
+          <p className={styles.sectionLead}>
+            Client websites designed and developed with Black Tiger Partners.
+          </p>
+          <ul className={styles.siteGrid}>
+            {btpSites.map((item) => (
+              <li className={styles.siteCard} key={item.name}>
+                <a
+                  className={styles.siteMedia}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${item.name} website`}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.imageAlt}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                  />
+                </a>
+                <h3>{item.name}</h3>
+                <p className={styles.siteDesc}>{item.description}</p>
+                <p className={styles.tags}>
+                  {[item.role, item.year, ...item.facts].filter(Boolean).join(" · ")}
+                </p>
+                <a
+                  className={styles.caseLink}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Visit site
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.siteNote}>
+            Black Tiger Partners also runs an in-house CRM that I built, with a
+            lead pipeline, AI WhatsApp, boards, and a client portal.{" "}
+            <Link href="/work/btp-crm">Read the CRM case</Link>
+          </p>
         </section>
 
         <section className={styles.section} id="about" aria-labelledby="about-heading">

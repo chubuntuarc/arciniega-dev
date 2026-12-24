@@ -25,6 +25,53 @@ export const brands = [
   "Sola Wood Flowers",
   "We Feed Raw",
   "Food In The Box",
+  "Ensō",
+  "WeMake",
+];
+
+export const btpSites = [
+  {
+    name: "Ensō Tower Baja",
+    description:
+      "Oceanfront residential development in Rosarito. Bilingual site with a booking button and call and WhatsApp access.",
+    facts: ["7 pages", "ES / EN", "11 days"],
+    role: "Design and development",
+    year: "2026",
+    image: "/work/enso-tower.webp",
+    imageAlt: "Ensō Tower Baja homepage with an oceanfront terrace",
+    href: "https://ensotowerbaja.com",
+  },
+  {
+    name: "WeMake",
+    description:
+      "Uniforms, promotional products, and advertising in Tijuana. Menu by product line, quote form, and WhatsApp button.",
+    facts: ["58 pages", "ES / EN"],
+    role: "Design and development",
+    year: "2026",
+    image: "/work/wemake.webp",
+    imageAlt: "WeMake homepage showing branded merchandise",
+    href: "https://wmideas.com",
+  },
+  {
+    name: "Freddy Express",
+    description:
+      "Door-to-door parcel shipping from the United States to Mexico. WhatsApp quoting and tracking from the home page.",
+    facts: ["8 pages", "ES / EN"],
+    role: "Design and development",
+    image: "/work/freddy-express.webp",
+    imageAlt: "Freddy Express homepage for parcel shipping from the US to Mexico",
+    href: "https://paqueteriafreddyexpress.com",
+  },
+  {
+    name: "IFB",
+    description:
+      "Binational logistics and freight consolidation between Mexico and the United States, with services, about, and contact.",
+    facts: ["11 pages", "ES / EN"],
+    role: "Design and development",
+    image: "/work/ifb.webp",
+    imageAlt: "IFB homepage for binational freight consolidation",
+    href: "https://www.ifbrokers.us",
+  },
 ];
 
 export const experience = [
