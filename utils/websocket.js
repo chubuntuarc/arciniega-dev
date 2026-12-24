@@ -3,9 +3,17 @@ let reconnectAttempts = 0;
 const maxReconnectAttempts = 3;
 
 const connect = () => {
+  // Skip during SSR/build and when no socket URL is configured.
+  if (typeof window === "undefined") {
+    return;
+  }
+  const url = process.env.NEXT_PUBLIC_WS_URL;
+  if (!url) {
+    return;
+  }
   // Only create a new WebSocket if one doesn't exist or if it's closed
   if (!ws || ws.readyState === WebSocket.CLOSED) {
-    ws = new WebSocket(process.env.NEXT_PUBLIC_WS_URL || "");
+    ws = new WebSocket(url);
 
     ws.onopen = () => {
       console.log("WebSocket connected");

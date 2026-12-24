@@ -24,6 +24,10 @@ class MyDocument extends Document {
       <Html lang="en">
         <Head>
           <link rel="icon" href="/arc_favicon.png" />
+          <meta
+            name="description"
+            content="Senior Frontend and Full-stack Software Engineer in Chihuahua, Mexico. Shopify, React, Next.js, and TypeScript."
+          />
           {CssBaseline.flush()}
         </Head>
         <body>
