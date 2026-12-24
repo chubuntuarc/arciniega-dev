@@ -1,20 +1,21 @@
 import Head from "next/head";
-import Image from "next/image";
 import Link from "next/link";
-import { Source_Sans_3 } from "next/font/google";
+import { Inter } from "next/font/google";
 import {
+  brands,
   experience,
   featuredWork,
   moreProjects,
   site,
   skills,
+  stats,
 } from "../data/home";
 import styles from "../styles/home.module.css";
 
-const sourceSans = Source_Sans_3({
+const inter = Inter({
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "600", "700"],
+  weight: ["400", "500", "600"],
 });
 
 const personJsonLd = {
@@ -38,8 +39,8 @@ const personJsonLd = {
 const Home = () => {
   return (
     <div
-      className={`${styles.page} ${sourceSans.className}`}
-      style={{ ["--font-sans" as string]: sourceSans.style.fontFamily }}
+      className={`${styles.page} ${inter.className}`}
+      style={{ ["--font-sans" as string]: inter.style.fontFamily }}
     >
       <Head>
         <title>{`${site.name} | ${site.title}`}</title>
@@ -80,60 +81,120 @@ const Home = () => {
 
       <main id="content" className={styles.main}>
         <section className={styles.hero} aria-labelledby="hero-name">
-          <p className={styles.kicker}>{site.location}</p>
-          <h1 id="hero-name">{site.name}</h1>
-          <p className={styles.role}>{site.title}</p>
-          <p className={styles.lede}>
-            I build and maintain production Shopify and React products. 10+ years
-            of storefront, app, and full-stack work for US and remote teams.
-          </p>
-          <div className={styles.ctaRow}>
-            <a
-              className={styles.primaryCta}
-              href={site.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Contact
-            </a>
-            <a className={styles.secondaryCta} href="#work">
-              View work
-            </a>
+          <div className={styles.heroCopy}>
+            <p className={styles.kicker}>{site.location}</p>
+            <h1 id="hero-name">{site.name}</h1>
+            <p className={styles.role}>{site.title}</p>
+            <p className={styles.lede}>
+              I build and maintain production Shopify and React products for US
+              and remote teams.
+            </p>
+            <div className={styles.ctaRow}>
+              <a
+                className={styles.primaryCta}
+                href={site.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Contact on LinkedIn
+              </a>
+              <a className={styles.secondaryCta} href="#work">
+                View work
+              </a>
+            </div>
           </div>
-          <ul className={styles.social}>
-            <li>
-              <a href={site.github} target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href={site.linkedin} target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
-            </li>
+
+          {/* Swap this work mockup for a portrait later by replacing the devices markup. */}
+          <div className={styles.heroVisual} data-visual="work-mockup">
+            <div className={styles.devices}>
+              <div className={styles.laptop}>
+                <img
+                  src="/work/swf-laptop.webp"
+                  alt="Sola Wood Flowers storefront on a laptop"
+                  width={1200}
+                  height={750}
+                  fetchPriority="high"
+                />
+              </div>
+              <div className={styles.laptopBase} aria-hidden="true" />
+              <div className={styles.phone}>
+                <img
+                  src="/work/swf-phone.webp"
+                  alt="Sola Wood Flowers storefront on a phone"
+                  width={390}
+                  height={844}
+                />
+              </div>
+            </div>
+          </div>
+
+          <ul className={styles.stats}>
+            {stats.map((stat) => (
+              <li key={stat.value}>
+                <span className={styles.statValue}>{stat.value}</span>
+                <span className={styles.statLabel}>{stat.label}</span>
+              </li>
+            ))}
           </ul>
+        </section>
+
+        <section className={styles.trust} aria-labelledby="trust-heading">
+          <h2 id="trust-heading" className={styles.trustLabel}>
+            Brands I&apos;ve built for
+          </h2>
+          <ul className={styles.trustList}>
+            {brands.map((brand) => (
+              <li key={brand}>{brand}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.section} id="work" aria-labelledby="work-heading">
+          <h2 id="work-heading">Selected work</h2>
+          <div className={styles.cases}>
+            {featuredWork.map((project, index) => (
+              <article
+                className={`${styles.case} ${index % 2 === 1 ? styles.caseReverse : ""}`}
+                key={project.slug}
+              >
+                <Link
+                  href={`/work/${project.slug}`}
+                  className={styles.caseMedia}
+                  aria-label={`${project.name} case study`}
+                >
+                  <img
+                    src={project.image}
+                    alt={project.imageAlt}
+                    width={1280}
+                    height={800}
+                  />
+                </Link>
+                <div>
+                  {project.metric ? (
+                    <p className={styles.metric}>{project.metric}</p>
+                  ) : null}
+                  <h3>{project.name}</h3>
+                  <p className={styles.context}>{project.context}</p>
+                  <p className={styles.caseSummary}>{project.summary}</p>
+                  <p className={styles.tags}>{project.stack.join(" · ")}</p>
+                  <Link className={styles.caseLink} href={`/work/${project.slug}`}>
+                    Read case study
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section className={styles.section} id="about" aria-labelledby="about-heading">
           <h2 id="about-heading">About</h2>
           <div className={styles.prose}>
             <p>
-              I am a Senior Frontend / Full-stack Software Engineer based in
-              Chihuahua, Mexico. For more than 10 years I have shipped production
-              web products, with a focus on Shopify — Liquid, Shopify Plus,
-              headless storefronts, and apps — and on React, Next.js, and
-              TypeScript. I also use Supabase when a product needs a hosted
-              backend.
-            </p>
-            <p>
-              I currently own the Sola Wood Flowers storefront and, part-time,
-              lead technology at Black Tiger Partners. I work with AI coding
-              agents under strict quality gates: draft pull requests, type
-              checks, lint, Vitest, CI, and automated QA.
-            </p>
-            <p>
-              Education: Software Development, Universidad Tecnológica de
-              Chihuahua.
+              I work across Shopify and React: Liquid themes, headless
+              storefronts, and product interfaces. I use AI coding agents with
+              quality gates, including draft pull requests, type checks, lint,
+              tests, CI, and QA before anything ships. I am based in Chihuahua,
+              Mexico, and work with US and remote teams.
             </p>
           </div>
         </section>
@@ -159,95 +220,32 @@ const Home = () => {
           </ol>
         </section>
 
-        <section className={styles.section} id="work" aria-labelledby="work-heading">
-          <h2 id="work-heading">Selected work</h2>
-          <div className={styles.cases}>
-            {featuredWork.map((project) => (
-              <article
-                className={`${styles.case} ${project.image ? "" : styles.caseTextOnly}`}
-                key={project.id}
-              >
-                {project.image ? (
-                  <div className={styles.caseMedia}>
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt}
-                      width={800}
-                      height={500}
-                    />
-                  </div>
-                ) : null}
-                <div>
-                  <h3>{project.name}</h3>
-                  <p className={styles.context}>{project.context}</p>
-                  <dl>
-                    <div>
-                      <dt>Problem</dt>
-                      <dd>{project.problem}</dd>
-                    </div>
-                    <div>
-                      <dt>What I did</dt>
-                      <dd>{project.work}</dd>
-                    </div>
-                    <div>
-                      <dt>Outcome</dt>
-                      <dd>{project.outcome}</dd>
-                    </div>
-                  </dl>
-                  <ul className={styles.stack}>
-                    {project.stack.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                  {project.external ? (
-                    <a
-                      className={styles.caseLink}
-                      href={project.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {project.hrefLabel}
-                    </a>
-                  ) : (
-                    <Link className={styles.caseLink} href={project.href}>
-                      {project.hrefLabel}
-                    </Link>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section
           className={styles.section}
           id="more-work"
           aria-labelledby="more-work-heading"
         >
           <h2 id="more-work-heading">More projects</h2>
-          <ul className={styles.moreGrid}>
+          <ul className={styles.moreList}>
             {moreProjects.map((project) => (
               <li className={styles.moreItem} key={project.name}>
-                {project.external ? (
-                  <a href={project.href} target="_blank" rel="noopener noreferrer">
-                    <span className={styles.moreName}>
-                      {project.name}
-                      {project.status ? (
-                        <span className={styles.status}>{project.status}</span>
-                      ) : null}
-                    </span>
-                    <span className={styles.moreDesc}>{project.description}</span>
-                  </a>
+                {project.href ? (
+                  project.external ? (
+                    <a href={project.href} target="_blank" rel="noopener noreferrer">
+                      <span className={styles.moreName}>{project.name}</span>
+                      <span className={styles.moreType}>{project.type}</span>
+                    </a>
+                  ) : (
+                    <Link href={project.href}>
+                      <span className={styles.moreName}>{project.name}</span>
+                      <span className={styles.moreType}>{project.type}</span>
+                    </Link>
+                  )
                 ) : (
-                  <Link href={project.href}>
-                    <span className={styles.moreName}>
-                      {project.name}
-                      {project.status ? (
-                        <span className={styles.status}>{project.status}</span>
-                      ) : null}
-                    </span>
-                    <span className={styles.moreDesc}>{project.description}</span>
-                  </Link>
+                  <div className={styles.moreStatic}>
+                    <span className={styles.moreName}>{project.name}</span>
+                    <span className={styles.moreType}>{project.type}</span>
+                  </div>
                 )}
               </li>
             ))}
@@ -264,11 +262,7 @@ const Home = () => {
             {skills.map((group) => (
               <div className={styles.skillGroup} key={group.group}>
                 <h3>{group.group}</h3>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
+                <p className={styles.tags}>{group.items.join(" · ")}</p>
               </div>
             ))}
           </div>
@@ -282,6 +276,16 @@ const Home = () => {
             Open to senior frontend and full-stack roles, and to Shopify or
             product engineering work with US and remote teams.
           </p>
+          <div className={styles.ctaRow}>
+            <a
+              className={styles.primaryCta}
+              href={site.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Contact on LinkedIn
+            </a>
+          </div>
           <ul className={styles.footerLinks}>
             <li>
               <a href={site.linkedin} target="_blank" rel="noopener noreferrer">

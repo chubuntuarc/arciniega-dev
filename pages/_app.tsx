@@ -1,6 +1,13 @@
 import { AppProps } from "next/app";
 import { createTheme, NextUIProvider } from "@nextui-org/react";
+import { Inter } from "next/font/google";
 import Script from "next/script";
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600"],
+});
 
 function MyApp({ Component, pageProps }: AppProps) {
   const theme = createTheme({
@@ -69,7 +76,9 @@ function MyApp({ Component, pageProps }: AppProps) {
         <img height="1" width="1" style={{display: 'none'}} src="https://www.facebook.com/tr?id=954486193244997&ev=PageView&noscript=1" />
       </noscript>
       <NextUIProvider theme={theme}>
-        <Component {...pageProps} />
+        <div className={inter.className}>
+          <Component {...pageProps} />
+        </div>
       </NextUIProvider>
     </>
   );

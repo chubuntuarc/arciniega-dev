@@ -210,7 +210,7 @@ const styles = {
         flexDirection: 'column',
         alignItems: 'center',
         padding: '30px 20px', // Aumentar padding vertical
-        fontFamily: '"Segoe UI", Tahoma, Geneva, Verdana, sans-serif',
+        fontFamily: 'inherit',
         maxWidth: '1000px',
         margin: '40px auto', // Más margen superior/inferior
         backgroundColor: '#f8f9fa', // Fondo gris muy claro
