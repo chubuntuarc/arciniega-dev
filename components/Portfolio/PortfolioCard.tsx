@@ -14,7 +14,7 @@ const companiesData = {
   },
   FITB: {
     altText: "Food in the box card",
-    description: "Shopify store managment / custom app development.",
+    description: "Shopify store management / custom app development.",
     name: "Food in the Box",
     thumbnail: "/fitb.png",
     url: "https://www.foodinthebox.com/",
@@ -28,7 +28,7 @@ const companiesData = {
   },
   SWF: {
     altText: "SWF card",
-    description: "Shopify Development and Managment.",
+    description: "Shopify development and management.",
     name: "Sola Wood Flowers",
     thumbnail: "/swf.png",
     url: "https://solawoodflowers.com/",
