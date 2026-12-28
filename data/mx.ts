@@ -1,9 +1,8 @@
 export const mxSite = {
-  brand: "Arciniega",
   url: "https://arciniega.dev/mx",
   title: "Sitios web para tu negocio | Arciniega",
   description:
-    "Sitios web para negocios en México, con contacto directo por WhatsApp. Diseño y desarrollo desde Chihuahua.",
+    "Sitios web para negocios en México, con contacto directo por WhatsApp. Diseño y desarrollo claros y fáciles de usar en el celular.",
 };
 
 export const mxSites = [
@@ -45,6 +44,33 @@ export const mxSteps = [
   "Me cuentas de tu negocio por WhatsApp.",
   "Te envío una propuesta con alcance, precio y fecha de entrega.",
   "Diseño el sitio, lo revisas y lo publicamos.",
+];
+
+export const mxChips = [
+  {
+    label: "Landing para captar clientes",
+    location: "chip-landing",
+    message:
+      "¡Hola, Jesús! Vi arciniega.dev y quiero cotizar una landing para captar clientes.",
+  },
+  {
+    label: "Sitio para mi negocio",
+    location: "chip-negocio",
+    message:
+      "¡Hola, Jesús! Vi arciniega.dev y quiero cotizar un sitio web para mi negocio.",
+  },
+  {
+    label: "Renovar mi página actual",
+    location: "chip-renovar",
+    message:
+      "¡Hola, Jesús! Vi arciniega.dev y quiero renovar la página actual de mi negocio.",
+  },
+];
+
+export const mxValues = [
+  "Trato directo, sin agencias ni intermediarios.",
+  "Sitios rápidos en celular, listos para recibir campañas de Meta y Google.",
+  "Entrega llave en mano con botón de WhatsApp y medición lista.",
 ];
 
 export function siteWhatsAppMessage(name: string) {
