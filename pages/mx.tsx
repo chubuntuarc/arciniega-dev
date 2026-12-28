@@ -2,15 +2,15 @@ import Head from "next/head";
 import Link from "next/link";
 import { Petrona, Source_Sans_3 } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
+import HeroShader from "../components/mx/HeroShader";
+import PortfolioShowcase from "../components/mx/PortfolioShowcase";
 import WhatsAppCta, { WHATSAPP_PHONE } from "../components/WhatsAppCta";
 import {
   mxAbout,
   mxBenefits,
   mxChips,
   mxSite,
-  mxSites,
   mxSteps,
-  siteWhatsAppMessage,
 } from "../data/mx";
 import styles from "../styles/mx.module.css";
 
@@ -133,50 +133,6 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-function SiteCard({ item }: { item: (typeof mxSites)[number] }) {
-  return (
-    <li className={styles.siteCard} data-reveal="">
-      <a
-        className={styles.siteMedia}
-        href={item.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Ver sitio de ${item.name}`}
-      >
-        <img
-          src={item.image}
-          alt={item.imageAlt}
-          width={1280}
-          height={800}
-          loading="lazy"
-        />
-      </a>
-      <div className={styles.siteCopy}>
-        <h3>{item.name}</h3>
-        <p className={styles.siteDesc}>{item.description}</p>
-        <div className={styles.siteActions}>
-          <WhatsAppCta
-            className={styles.cardPrimary}
-            location={`sitios-${item.name}`}
-            message={siteWhatsAppMessage(item.name)}
-          >
-            Quiero un sitio así
-          </WhatsAppCta>
-          <a
-            className={styles.cardSecondary}
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Ver sitio de ${item.name}, se abre en otra pestaña`}
-          >
-            Ver sitio
-          </a>
-        </div>
-      </div>
-    </li>
-  );
-}
-
 export default function MxPage() {
   const heroRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLElement>(null);
@@ -195,9 +151,9 @@ export default function MxPage() {
       bodyBg: body.style.background,
       bodyColor: body.style.color,
     };
-    html.style.background = "#f6f5f2";
-    body.style.background = "#f6f5f2";
-    body.style.color = "#141414";
+    html.style.background = "#FAFAF7";
+    body.style.background = "#FAFAF7";
+    body.style.color = "#111111";
     return () => {
       html.style.background = previous.htmlBg;
       body.style.background = previous.bodyBg;
@@ -292,7 +248,7 @@ export default function MxPage() {
           name="viewport"
           content="width=device-width, initial-scale=1, viewport-fit=cover"
         />
-        <meta name="theme-color" content="#f6f5f2" />
+        <meta name="theme-color" content="#FAFAF7" />
         <title>{mxSite.title}</title>
         <meta name="description" content={mxSite.description} />
         <link rel="canonical" href={mxSite.url} />
@@ -354,6 +310,7 @@ export default function MxPage() {
           className={styles.hero}
           aria-labelledby="hero-heading"
         >
+          <HeroShader reducedMotion={reducedMotion} />
           <div className={styles.heroCopy}>
             <h1 id="hero-heading">
               Tus clientes entienden lo que ofreces y te escriben
@@ -408,11 +365,7 @@ export default function MxPage() {
               estos se armó para ese negocio, y el tuyo también.
             </p>
           </div>
-          <ul className={styles.siteShowcase}>
-            {mxSites.map((item) => (
-              <SiteCard item={item} key={item.name} />
-            ))}
-          </ul>
+          <PortfolioShowcase reducedMotion={reducedMotion} />
         </section>
 
         <section
