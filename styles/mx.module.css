@@ -47,6 +47,14 @@
   font-weight: inherit;
 }
 
+.page :where(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+.page :where(p, li, .lede, .siteDesc, .asideNote, .procesoNote, .trustLine) {
+  text-wrap: pretty;
+}
+
 .page :where(ul, ol) {
   margin: 0;
   padding: 0;
