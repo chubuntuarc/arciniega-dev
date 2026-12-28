@@ -290,7 +290,7 @@ export default function Dramileidy() {
               {lang === "es"
                 ? <span>🚀 <b>¿Tienes un proyecto en mente?</b> <br />Escríbeme y te doy una asesoría gratuita{' '}
                     <a
-                      href="https://wa.me/+526141561723?text=Hola%2C%20quiero%20un%20redise%C3%B1o%20web%20como%20el%20de%20Dra.%20Mileidy"
+                      href="https://wa.me/+526141578690?text=Hola%2C%20quiero%20un%20redise%C3%B1o%20web%20como%20el%20de%20Dra.%20Mileidy"
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.draFinalBtnWhatsapp}
@@ -299,7 +299,7 @@ export default function Dramileidy() {
                   </span>
                 : <span>🚀 <b>Do you have a project in mind?</b> <br />Write me and I&apos;ll give you a free 15-minute consultation.{' '}
                     <a
-                      href="https://wa.me/+526141561723?text=Hi%2C%20I%20want%20a%20website%20redesign%20like%20Dra.%20Mileidy's%20project"
+                      href="https://wa.me/+526141578690?text=Hi%2C%20I%20want%20a%20website%20redesign%20like%20Dra.%20Mileidy's%20project"
                       target="_blank"
                       rel="noopener noreferrer"
                       className={styles.draFinalBtnWhatsapp}

@@ -4,11 +4,13 @@ import { Inter } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import WhatsAppCta from "../components/WhatsAppCta";
 import {
+  mxAbout,
+  mxBenefits,
   mxChips,
+  mxFaqs,
   mxSite,
   mxSites,
   mxSteps,
-  mxValues,
   siteWhatsAppMessage,
 } from "../data/mx";
 import styles from "../styles/mx.module.css";
@@ -22,7 +24,8 @@ const inter = Inter({
 const serviceJsonLd = {
   "@context": "https://schema.org",
   "@type": "Service",
-  name: "Sitios web para tu negocio",
+  name: "Catálogo digital para tu negocio",
+  serviceType: "Diseño y desarrollo de sitios web",
   description: mxSite.description,
   url: mxSite.url,
   areaServed: "MX",
@@ -30,11 +33,28 @@ const serviceJsonLd = {
     "@type": "Person",
     name: "Jesús Arciniega",
     url: "https://arciniega.dev",
+    description:
+      "Diseño y desarrollo sitios web rápidos y fáciles de usar en el celular, para negocios en México.",
+    telephone: "+526141578690",
     address: {
       "@type": "PostalAddress",
+      addressLocality: "Chihuahua",
       addressCountry: "MX",
     },
   },
+};
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: mxFaqs.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
 };
 
 function WhatsAppIcon({ size }: { size: number }) {
@@ -54,6 +74,28 @@ function WhatsAppIcon({ size }: { size: number }) {
   );
 }
 
+function BrandMark({ draw }: { draw: boolean }) {
+  return (
+    <svg
+      className={`${styles.brandMark} ${draw ? styles.brandMarkDraw : ""}`}
+      viewBox="0 0 128 128"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle className={styles.brandDisc} cx="64" cy="64" r="64" />
+      <circle className={styles.brandRing} cx="57.8" cy="64" r="28.4" />
+      <rect
+        className={styles.brandStem}
+        x="87.9"
+        y="33.6"
+        width="3.5"
+        height="60.8"
+        rx="0.3"
+      />
+    </svg>
+  );
+}
+
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(false);
 
@@ -68,56 +110,44 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-function SiteCard({
-  item,
-  duplicate = false,
-}: {
-  item: (typeof mxSites)[number];
-  duplicate?: boolean;
-}) {
-  const hiddenTab = duplicate ? -1 : undefined;
-
+function SiteCard({ item }: { item: (typeof mxSites)[number] }) {
   return (
-    <li
-      className={styles.siteCard}
-      data-reveal={duplicate ? undefined : ""}
-    >
+    <li className={styles.siteCard} data-reveal="">
       <a
         className={styles.siteMedia}
         href={item.href}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Ver sitio de ${item.name}`}
-        tabIndex={hiddenTab}
       >
         <img
           src={item.image}
-          alt={duplicate ? "" : item.imageAlt}
+          alt={item.imageAlt}
           width={1280}
           height={800}
           loading="lazy"
         />
       </a>
-      <h3>{item.name}</h3>
-      <p className={styles.siteDesc}>{item.description}</p>
-      <div className={styles.siteActions}>
-        <WhatsAppCta
-          className={styles.cardPrimary}
-          location={`sitios-${item.name}`}
-          message={siteWhatsAppMessage(item.name)}
-          tabIndex={hiddenTab}
-        >
-          Quiero un sitio así
-        </WhatsAppCta>
-        <a
-          className={styles.cardSecondary}
-          href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          tabIndex={hiddenTab}
-        >
-          Ver sitio ↗
-        </a>
+      <div className={styles.siteCopy}>
+        <h3>{item.name}</h3>
+        <p className={styles.siteDesc}>{item.description}</p>
+        <div className={styles.siteActions}>
+          <WhatsAppCta
+            className={styles.cardPrimary}
+            location={`sitios-${item.name}`}
+            message={siteWhatsAppMessage(item.name)}
+          >
+            Quiero un sitio así
+          </WhatsAppCta>
+          <a
+            className={styles.cardSecondary}
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver sitio ↗
+          </a>
+        </div>
       </div>
     </li>
   );
@@ -128,7 +158,43 @@ export default function MxPage() {
   const pageRef = useRef<HTMLDivElement>(null);
   const [heroOut, setHeroOut] = useState(false);
   const [revealReady, setRevealReady] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const root = pageRef.current;
+    if (!root || reducedMotion) {
+      root?.style.setProperty("--scroll", "0");
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      root.style.setProperty("--scroll", `${window.scrollY}`);
+    };
+    const onScroll = () => {
+      if (!frame) {
+        frame = window.requestAnimationFrame(update);
+      }
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+      }
+    };
+  }, [reducedMotion]);
 
   useEffect(() => {
     const node = heroRef.current;
@@ -184,13 +250,23 @@ export default function MxPage() {
       ref={pageRef}
       className={`${styles.page} ${revealReady ? styles.revealReady : ""} ${
         heroOut ? styles.pageSticky : ""
-      } ${inter.className}`}
+      } ${scrolled ? styles.pageScrolled : ""} ${inter.className}`}
       style={{ ["--font-sans" as string]: inter.style.fontFamily }}
     >
       <Head>
         <title>{mxSite.title}</title>
         <meta name="description" content={mxSite.description} />
         <link rel="canonical" href={mxSite.url} />
+        <link rel="alternate" hrefLang="es-MX" href={mxSite.url} />
+        <link rel="alternate" hrefLang="en" href="https://arciniega.dev/" />
+        <link rel="alternate" hrefLang="x-default" href="https://arciniega.dev/" />
+        <link
+          rel="alternate"
+          type="text/markdown"
+          href="https://arciniega.dev/mx.md"
+        />
+        <meta name="robots" content="index,follow" />
+        <meta name="is-agentic-site-type" content="business" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="es_MX" />
         <meta property="og:title" content={mxSite.title} />
@@ -205,6 +281,10 @@ export default function MxPage() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
       </Head>
 
       <a className={styles.skip} href="#content">
@@ -214,11 +294,16 @@ export default function MxPage() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link href="/mx" className={styles.brand} aria-label="Arciniega">
-            <img src="/arc-logo.svg" alt="" width={36} height={36} />
+            <BrandMark draw={!reducedMotion} />
           </Link>
+          <nav className={styles.nav} aria-label="Secciones de la página">
+            <a href="#beneficios">Cómo ayuda</a>
+            <a href="#sitios">Ejemplos</a>
+            <a href="#contacto">Contacto</a>
+          </nav>
           <WhatsAppCta className={styles.headerCta} location="header">
             <WhatsAppIcon size={16} />
-            Cotizar ahora
+            Escríbeme
           </WhatsAppCta>
         </div>
       </header>
@@ -230,6 +315,7 @@ export default function MxPage() {
           aria-labelledby="hero-heading"
         >
           <div className={styles.heroAmbient} aria-hidden="true">
+            <span className={styles.heroDepth} />
             <span className={`${styles.heroOrb} ${styles.heroOrbA}`} />
             <span className={`${styles.heroOrb} ${styles.heroOrbB}`} />
             <span className={`${styles.heroOrb} ${styles.heroOrbC}`} />
@@ -237,30 +323,63 @@ export default function MxPage() {
             <span className={styles.heroSweep} />
           </div>
           <div className={styles.heroCopy}>
-            <h1 id="hero-heading" className={styles.heroEnterHeading}>
-              Sitios web para tu negocio, con contacto directo por WhatsApp
+            <h1 id="hero-heading">
+              Tus clientes entienden lo que ofreces y te escriben
             </h1>
-            <p className={`${styles.lede} ${styles.heroEnterLede}`}>
-              Diseño y desarrollo sitios web rápidos y fáciles de usar en el
-              celular, para que tus clientes entiendan lo que ofreces y te
-              escriban.
+            <p className={styles.lede}>
+              Te hago un catálogo digital profesional, rápido y fácil de usar en
+              el celular. Ganas una página clara para que te encuentren y te
+              contacten.
             </p>
-            <div className={`${styles.ctaBlock} ${styles.heroEnterCtas}`}>
+            <ul className={styles.gainList}>
+              <li>Ven tus servicios en un solo enlace, desde el celular.</li>
+              <li>Te escriben por WhatsApp sin buscar tu número.</li>
+              <li>Queda preparado para Google y para asistentes como ChatGPT.</li>
+              <li>Es a la medida de tu negocio, no una plantilla genérica.</li>
+              <li>Facilidad de pago y facturación.</li>
+            </ul>
+            <div className={styles.ctaBlock}>
               <div className={styles.ctaRow}>
                 <WhatsAppCta className={styles.primaryCta} location="hero">
                   <WhatsAppIcon size={18} />
-                  Cotizar mi sitio por WhatsApp
+                  Escríbeme por WhatsApp
                   <span className={styles.pulseDot} aria-hidden="true" />
                 </WhatsAppCta>
                 <a className={styles.secondaryCta} href="#sitios">
-                  Ver sitios publicados
+                  Ver ejemplos
                 </a>
               </div>
               <p className={styles.trustLine}>
-                Respuesta directa por WhatsApp · Sin compromiso · Te envío
-                propuesta con alcance y fecha.
+                Si hoy te buscan y no encuentran una página clara, pueden
+                escribirle a otro. Respuesta directa · Sin compromiso.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section
+          className={styles.section}
+          id="beneficios"
+          aria-labelledby="beneficios-heading"
+        >
+          <div className={styles.sectionInner}>
+            <h2 id="beneficios-heading">Cómo ayuda a tu negocio</h2>
+            <p className={styles.sectionLead}>
+              Tener tu sitio es tener un catálogo digital profesional: tus
+              clientes ven lo que ofreces, lo entienden y te contactan.
+            </p>
+            <ul className={styles.benefitGrid}>
+              {mxBenefits.map((benefit) => (
+                <li className={styles.benefitCard} key={benefit.title}>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.text}</p>
+                </li>
+              ))}
+            </ul>
+            <WhatsAppCta className={styles.primaryCta} location="beneficios">
+              <WhatsAppIcon size={18} />
+              Escríbeme por WhatsApp
+            </WhatsAppCta>
           </div>
         </section>
 
@@ -269,27 +388,14 @@ export default function MxPage() {
           id="sitios"
           aria-labelledby="sitios-heading"
         >
-          <h2 id="sitios-heading">Sitios publicados</h2>
-          <p className={styles.sectionLead}>
-            Sitios realizados con Black Tiger Partners.
-          </p>
-          <div className={styles.siteMarquee}>
-            <div className={styles.siteTrack}>
-              <ul className={styles.siteRow}>
-                {mxSites.map((item) => (
-                  <SiteCard item={item} key={item.name} />
-                ))}
-              </ul>
-              <ul
-                className={`${styles.siteRow} ${styles.siteRowClone}`}
-                aria-hidden="true"
-              >
-                {mxSites.map((item) => (
-                  <SiteCard duplicate item={item} key={`clone-${item.name}`} />
-                ))}
-              </ul>
-            </div>
-          </div>
+          <h2 id="sitios-heading" data-reveal="">
+            Ejemplos de sitios publicados
+          </h2>
+          <ul className={styles.siteShowcase}>
+            {mxSites.map((item) => (
+              <SiteCard item={item} key={item.name} />
+            ))}
+          </ul>
         </section>
       </main>
 
@@ -299,7 +405,9 @@ export default function MxPage() {
         aria-labelledby="proceso-heading"
       >
         <div className={styles.sectionInner}>
-          <h2 id="proceso-heading">Cómo trabajamos</h2>
+          <h2 id="proceso-heading" data-reveal="">
+            Cómo trabajamos
+          </h2>
           <ol className={styles.steps}>
             {mxSteps.map((step) => (
               <li data-reveal="" key={step}>
@@ -309,27 +417,46 @@ export default function MxPage() {
           </ol>
           <p className={styles.procesoNote}>
             El precio depende de las páginas y las funciones que necesite tu
-            negocio.
+            negocio. Hay facilidad de pago y facturación.
           </p>
         </div>
       </section>
 
       <section className={styles.about} aria-labelledby="about-heading">
         <div className={styles.sectionInner}>
-          <h2 id="about-heading">Quién soy</h2>
-          <ul className={styles.valueGrid}>
-            {mxValues.map((value) => (
-              <li className={styles.valueCard} data-reveal="" key={value}>
-                {value}
-              </li>
-            ))}
-          </ul>
+          <h2 id="about-heading" data-reveal="">
+            Quién soy
+          </h2>
+          <div className={styles.aboutCopy} data-reveal="">
+            <p>{mxAbout.intro}</p>
+            <p>{mxAbout.detail}</p>
+          </div>
         </div>
       </section>
 
-      <section className={styles.chipsSection} aria-labelledby="chips-heading">
+      <section className={styles.faq} aria-labelledby="faq-heading">
         <div className={styles.sectionInner}>
-          <h2 id="chips-heading">1 toque y listo</h2>
+          <h2 id="faq-heading">Preguntas frecuentes</h2>
+          <div className={styles.faqList}>
+            {mxFaqs.map((item) => (
+              <details className={styles.faqItem} key={item.question}>
+                <summary>{item.question}</summary>
+                <p>{item.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section
+        className={styles.chipsSection}
+        id="contacto"
+        aria-labelledby="chips-heading"
+      >
+        <div className={styles.sectionInner}>
+          <h2 id="chips-heading" data-reveal="">
+            Escríbeme en un toque
+          </h2>
           <div className={styles.chipRow}>
             {mxChips.map((chip) => (
               <WhatsAppCta
@@ -351,13 +478,14 @@ export default function MxPage() {
         aria-labelledby="close-heading"
       >
         <div className={styles.sectionInner}>
-          <h2 id="close-heading">Cotiza tu sitio por WhatsApp</h2>
+          <h2 id="close-heading">¿Listo para tu catálogo digital?</h2>
           <p>
-            Cuéntame de tu negocio y te envío una propuesta con alcance y fecha
-            de entrega.
+            Si tus clientes ya buscan en Google o le preguntan a ChatGPT, tu
+            negocio necesita una página clara. Escríbeme hoy y te envío una
+            propuesta con alcance y fecha.
           </p>
           <WhatsAppCta className={styles.brandCta} location="cierre">
-            Cotizar mi sitio por WhatsApp
+            Escríbeme por WhatsApp
           </WhatsAppCta>
         </div>
       </section>
@@ -367,13 +495,16 @@ export default function MxPage() {
           <Link className={styles.backLink} href="/">
             Ver portafolio profesional (en inglés)
           </Link>
+          <Link className={styles.backLink} href="/privacidad">
+            Aviso de privacidad
+          </Link>
         </div>
       </footer>
 
       {heroOut ? (
         <div className={styles.stickyBar}>
           <WhatsAppCta className={styles.primaryCta} location="sticky">
-            Cotizar mi sitio por WhatsApp
+            Escríbeme por WhatsApp
           </WhatsAppCta>
         </div>
       ) : null}

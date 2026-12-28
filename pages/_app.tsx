@@ -81,7 +81,7 @@ function MyApp({ Component, pageProps }: AppProps) {
       {/* End Meta Pixel Code */}
       {/* Meta Pixel <noscript> fallback */}
       <noscript>
-        <img height="1" width="1" style={{display: 'none'}} src="https://www.facebook.com/tr?id=954486193244997&ev=PageView&noscript=1" />
+        <img height="1" width="1" alt="" style={{display: 'none'}} src="https://www.facebook.com/tr?id=954486193244997&ev=PageView&noscript=1" />
       </noscript>
       <NextUIProvider theme={theme}>
         <div className={inter.className}>
