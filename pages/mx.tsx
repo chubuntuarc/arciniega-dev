@@ -1,13 +1,12 @@
 import Head from "next/head";
 import Link from "next/link";
-import { Inter, Newsreader } from "next/font/google";
+import { Petrona, Source_Sans_3 } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import WhatsAppCta from "../components/WhatsAppCta";
 import {
   mxAbout,
   mxBenefits,
   mxChips,
-  mxFaqs,
   mxSite,
   mxSites,
   mxSteps,
@@ -15,18 +14,16 @@ import {
 } from "../data/mx";
 import styles from "../styles/mx.module.css";
 
-const inter = Inter({
+const sourceSans = Source_Sans_3({
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600"],
 });
 
-const newsreader = Newsreader({
+const petrona = Petrona({
   subsets: ["latin"],
   display: "swap",
   weight: ["500", "600"],
-  fallback: ["Georgia", "Times New Roman", "serif"],
-  adjustFontFallback: false,
 });
 
 const serviceJsonLd = {
@@ -52,10 +49,28 @@ const serviceJsonLd = {
   },
 };
 
+const visibleFaqs = [
+  {
+    question: "¿Es una plantilla o un sitio a la medida?",
+    answer:
+      "A la medida. Cada sitio publicado se armó para ese negocio, y el tuyo también.",
+  },
+  {
+    question: "¿Hay facilidad de pago y facturación?",
+    answer:
+      "Sí. El precio depende de las páginas y las funciones, y los detalles quedan en la propuesta.",
+  },
+  {
+    question: "¿Cómo empiezo?",
+    answer:
+      "Me escribes, me cuentas del negocio y te respondo con alcance, precio y fecha. Si ya tienes página, dime qué no está funcionando.",
+  },
+];
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: mxFaqs.map((item) => ({
+  mainEntity: visibleFaqs.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: {
@@ -153,7 +168,7 @@ function SiteCard({ item }: { item: (typeof mxSites)[number] }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Ver sitio ↗
+            Ver sitio
           </a>
         </div>
       </div>
@@ -164,7 +179,6 @@ function SiteCard({ item }: { item: (typeof mxSites)[number] }) {
 export default function MxPage() {
   const heroRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLElement>(null);
-  const footerRef = useRef<HTMLElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const [heroOut, setHeroOut] = useState(false);
   const [nearEnd, setNearEnd] = useState(false);
@@ -196,46 +210,6 @@ export default function MxPage() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    const root = pageRef.current;
-    if (!root || reducedMotion) {
-      root?.style.setProperty("--scroll", "0");
-      root?.style.setProperty("--footer-progress", "0");
-      return;
-    }
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      root.style.setProperty("--scroll", `${window.scrollY}`);
-      const footer = footerRef.current;
-      if (!footer) {
-        return;
-      }
-      const rect = footer.getBoundingClientRect();
-      const span = window.innerHeight + rect.height;
-      const progress = Math.min(
-        1,
-        Math.max(0, (window.innerHeight - rect.top) / span)
-      );
-      root.style.setProperty("--footer-progress", progress.toFixed(3));
-    };
-    const onScroll = () => {
-      if (!frame) {
-        frame = window.requestAnimationFrame(update);
-      }
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) {
-        window.cancelAnimationFrame(frame);
-      }
-    };
-  }, [reducedMotion]);
 
   useEffect(() => {
     const node = heroRef.current;
@@ -306,10 +280,10 @@ export default function MxPage() {
       ref={pageRef}
       className={`${styles.page} ${revealReady ? styles.revealReady : ""} ${
         heroOut && !nearEnd ? styles.pageSticky : ""
-      } ${scrolled ? styles.pageScrolled : ""} ${inter.className}`}
+      } ${scrolled ? styles.pageScrolled : ""} ${sourceSans.className}`}
       style={{
-        ["--font-sans" as string]: inter.style.fontFamily,
-        ["--font-display" as string]: newsreader.style.fontFamily,
+        ["--font-sans" as string]: sourceSans.style.fontFamily,
+        ["--font-display" as string]: petrona.style.fontFamily,
       }}
     >
       <Head>
@@ -378,14 +352,6 @@ export default function MxPage() {
           className={styles.hero}
           aria-labelledby="hero-heading"
         >
-          <div className={styles.heroAmbient} aria-hidden="true">
-            <span className={styles.heroDepth} />
-            <span className={`${styles.heroOrb} ${styles.heroOrbA}`} />
-            <span className={`${styles.heroOrb} ${styles.heroOrbB}`} />
-            <span className={`${styles.heroOrb} ${styles.heroOrbC}`} />
-            <span className={styles.heroGrid} />
-            <span className={styles.heroSweep} />
-          </div>
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}>Diseño y desarrollo web a la medida</p>
             <h1 id="hero-heading">
@@ -422,46 +388,39 @@ export default function MxPage() {
 
         <section
           className={styles.section}
-          id="beneficios"
-          aria-labelledby="beneficios-heading"
-        >
-          <div className={styles.sectionInner}>
-            <h2 id="beneficios-heading">Cómo ayuda a tu negocio</h2>
-            <p className={styles.sectionLead}>
-              Tener tu sitio es tener un catálogo digital profesional: tus
-              clientes ven lo que ofreces, lo entienden y te contactan.
-            </p>
-            <ul className={styles.benefitGrid}>
-              {mxBenefits.map((benefit, index) => (
-                <li className={styles.benefitCard} key={benefit.title}>
-                  <span className={styles.benefitIndex}>
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3>{benefit.title}</h3>
-                  <p>{benefit.text}</p>
-                </li>
-              ))}
-            </ul>
-            <WhatsAppCta className={styles.primaryCta} location="beneficios">
-              <WhatsAppIcon size={18} />
-              Escríbeme por WhatsApp
-            </WhatsAppCta>
-          </div>
-        </section>
-
-        <section
-          className={styles.section}
           id="sitios"
           aria-labelledby="sitios-heading"
         >
-          <h2 id="sitios-heading" data-reveal="">
-            Ejemplos de sitios publicados
-          </h2>
+          <div className={styles.sectionInner}>
+            <h2 id="sitios-heading">Sitios que ya están publicados</h2>
+            <p className={styles.asideNote}>
+              ¿Es una plantilla o un sitio a la medida? A la medida. Cada uno de
+              estos se armó para ese negocio, y el tuyo también.
+            </p>
+          </div>
           <ul className={styles.siteShowcase}>
             {mxSites.map((item) => (
               <SiteCard item={item} key={item.name} />
             ))}
           </ul>
+        </section>
+
+        <section
+          className={styles.section}
+          id="beneficios"
+          aria-labelledby="beneficios-heading"
+        >
+          <div className={styles.sectionInner}>
+            <h2 id="beneficios-heading">Lo que cambia cuando el enlace es claro</h2>
+            <ul className={styles.changeList}>
+              {mxBenefits.map((benefit) => (
+                <li key={benefit.title}>
+                  <h3>{benefit.title}</h3>
+                  <p>{benefit.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       </main>
 
@@ -471,61 +430,41 @@ export default function MxPage() {
         aria-labelledby="proceso-heading"
       >
         <div className={styles.sectionInner}>
-          <h2 id="proceso-heading" data-reveal="">
-            Cómo trabajamos
-          </h2>
+          <h2 id="proceso-heading">Tres pasos, y el precio queda por escrito</h2>
           <ol className={styles.steps}>
             {mxSteps.map((step) => (
-              <li data-reveal="" key={step}>
-                {step}
-              </li>
+              <li key={step}>{step}</li>
             ))}
           </ol>
           <p className={styles.procesoNote}>
-            El precio depende de las páginas y las funciones que necesite tu
-            negocio. Hay facilidad de pago y facturación.
+            ¿Hay facilidad de pago y facturación? Sí. El precio depende de las
+            páginas y las funciones, y los detalles quedan en la propuesta.
           </p>
         </div>
       </section>
 
       <section className={styles.about} aria-labelledby="about-heading">
         <div className={styles.sectionInner}>
-          <h2 id="about-heading" data-reveal="">
-            Quién soy
-          </h2>
-          <div className={styles.aboutCopy} data-reveal="">
+          <h2 id="about-heading">Jesús Arciniega</h2>
+          <div className={styles.aboutCopy}>
             <p>{mxAbout.intro}</p>
             <p>{mxAbout.detail}</p>
           </div>
         </div>
       </section>
 
-      <section className={styles.faq} id="faq" aria-labelledby="faq-heading">
-        <div className={styles.sectionInner}>
-          <h2 id="faq-heading">Preguntas frecuentes</h2>
-          <div className={styles.faqList}>
-            {mxFaqs.map((item) => (
-              <details className={styles.faqItem} key={item.question}>
-                <summary>
-                  <span>{item.question}</span>
-                  <span className={styles.faqIcon} aria-hidden="true" />
-                </summary>
-                <p>{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section
-        className={styles.chipsSection}
+        ref={closeRef}
+        className={styles.close}
         id="contacto"
-        aria-labelledby="chips-heading"
+        aria-labelledby="close-heading"
       >
         <div className={styles.sectionInner}>
-          <h2 id="chips-heading" data-reveal="">
-            Cuéntame qué necesitas
-          </h2>
+          <h2 id="close-heading">La propuesta llega con alcance, precio y fecha</h2>
+          <p>
+            ¿Cómo empiezo? Me escribes, me cuentas del negocio y te respondo con
+            eso. Si ya tienes página, dime qué no está funcionando.
+          </p>
           <div className={styles.chipRow}>
             {mxChips.map((chip) => (
               <WhatsAppCta
@@ -538,33 +477,13 @@ export default function MxPage() {
               </WhatsAppCta>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section
-        ref={closeRef}
-        className={styles.close}
-        data-reveal=""
-        aria-labelledby="close-heading"
-      >
-        <div className={styles.sectionInner}>
-          <h2 id="close-heading">¿Listo para tu catálogo digital?</h2>
-          <p>
-            Si tus clientes ya buscan en Google o le preguntan a ChatGPT, tu
-            negocio necesita una página clara. Escríbeme hoy y te envío una
-            propuesta con alcance y fecha.
-          </p>
           <WhatsAppCta className={styles.brandCta} location="cierre">
             Escríbeme por WhatsApp
           </WhatsAppCta>
         </div>
       </section>
 
-      <footer ref={footerRef} className={styles.footer}>
-        <div className={styles.footerAmbient} aria-hidden="true">
-          <span className={styles.footerDepth} />
-          <span className={styles.footerGrid} />
-        </div>
+      <footer className={styles.footer}>
         <div className={styles.footerInner}>
           <Link className={styles.backLink} href="/">
             Ver portafolio profesional (en inglés)

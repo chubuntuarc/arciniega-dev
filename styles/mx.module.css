@@ -21,7 +21,7 @@
   overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-sans), Inter, "Segoe UI", sans-serif;
+  font-family: var(--font-sans), "Source Sans 3", "Segoe UI", sans-serif;
   font-size: 1.0625rem;
   line-height: 1.65;
   letter-spacing: 0;
@@ -305,7 +305,7 @@
   color: var(--accent);
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -313,10 +313,10 @@
 .page .hero h1 {
   margin: 0;
   max-width: 14ch;
-  font-family: var(--font-display), "Iowan Old Style", Georgia, serif;
+  font-family: var(--font-display), Petrona, Georgia, serif;
   font-size: clamp(2.35rem, 8.4vw, 2.7rem);
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   font-weight: 500;
 }
 
@@ -470,11 +470,11 @@
 .chipsSection h2,
 .page h1 {
   margin: 0 0 0.85rem;
-  font-family: var(--font-display), "Iowan Old Style", Georgia, serif;
+  font-family: var(--font-display), Petrona, Georgia, serif;
   font-size: clamp(1.85rem, 4vw, 2.45rem);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
+  letter-spacing: 0;
+  line-height: 1.15;
 }
 
 .sectionLead {
@@ -514,7 +514,7 @@
   margin: 0 0 0.35rem;
   font-size: 1.125rem;
   font-weight: 600;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 1.3;
 }
 
@@ -525,6 +525,45 @@
   font-size: 1rem;
   line-height: 1.6;
   letter-spacing: 0;
+}
+
+.asideNote {
+  margin: 0;
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.changeList {
+  display: grid;
+  gap: 0;
+  margin: 1.5rem 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.changeList li {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.changeList h3 {
+  margin: 0;
+  font-family: var(--font-display), Petrona, Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.changeList p {
+  margin: 0;
+  max-width: 38rem;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.6;
 }
 
 #sitios {
@@ -550,10 +589,10 @@
 
 .siteCard h3 {
   margin: 0;
-  font-family: var(--font-display), "Iowan Old Style", Georgia, serif;
+  font-family: var(--font-display), Petrona, Georgia, serif;
   font-size: 1.55rem;
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
   line-height: 1.15;
 }
 
@@ -821,6 +860,26 @@
   letter-spacing: 0;
 }
 
+.close .chipRow {
+  margin-bottom: 1.25rem;
+}
+
+.close .chip {
+  border-color: rgba(246, 245, 242, 0.38);
+  color: #f6f5f2;
+}
+
+.close .chip:hover,
+.close .chip:focus-visible {
+  border-color: #f6f5f2;
+  background: rgba(246, 245, 242, 0.08);
+  color: #ffffff;
+}
+
+.close .brandCta {
+  margin-top: 0.25rem;
+}
+
 .footer {
   position: relative;
   overflow: hidden;
@@ -940,6 +999,28 @@
   .page .hero h1 {
     font-size: clamp(3.4rem, 5.6vw, 4.55rem);
     max-width: 12ch;
+    letter-spacing: -0.02em;
+  }
+
+  .changeList li {
+    grid-template-columns: minmax(12rem, 0.8fr) minmax(0, 1.2fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    border-top: 0;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    max-width: none;
+    padding: 0;
+    border-bottom: 0;
   }
 
   .benefitGrid {
