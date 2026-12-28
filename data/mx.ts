@@ -170,9 +170,9 @@ export const mxExperience = [
     summary: "Dirigí a 4 desarrolladores en apps y tiendas en línea.",
   },
   {
-    company: "Antes",
-    role: "Grupo Tomza y Food In The Box",
-    dates: "Roles anteriores",
+    company: "Grupo Tomza y Food In The Box",
+    role: "Sistemas internos y liderazgo freelance",
+    dates: "Antes",
     summary:
       "Sistemas internos y, después, liderazgo freelance en sitios y tiendas web.",
   },

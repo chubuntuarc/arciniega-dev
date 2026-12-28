@@ -122,7 +122,6 @@ function SiteCard({ item }: { item: (typeof mxSites)[number] }) {
         aria-label={`Ver sitio de ${item.name}`}
       >
         <img
-          data-parallax=""
           src={item.image}
           alt={item.imageAlt}
           width={1280}
@@ -180,13 +179,6 @@ export default function MxPage() {
     const update = () => {
       frame = 0;
       root.style.setProperty("--scroll", `${window.scrollY}`);
-      root.querySelectorAll<HTMLElement>("[data-parallax]").forEach((node) => {
-        const rect = node.getBoundingClientRect();
-        const progress =
-          (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
-        const shift = (progress - 0.5) * 56;
-        node.style.setProperty("--shift", `${shift.toFixed(2)}px`);
-      });
     };
     const onScroll = () => {
       if (!frame) {

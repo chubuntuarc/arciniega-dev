@@ -583,12 +583,11 @@
 }
 
 .siteMedia img {
-  transform: translate3d(0, var(--shift, 0px), 0) scale(1.12);
-  will-change: transform;
+  transform: none;
 }
 
 .siteCard:hover .siteMedia img {
-  transform: translate3d(0, var(--shift, 0px), 0) scale(1.16);
+  transform: scale(1.02);
 }
 
 .siteDesc {
