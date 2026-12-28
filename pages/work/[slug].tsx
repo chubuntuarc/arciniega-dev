@@ -47,7 +47,8 @@ export default function WorkCasePage({ study }: Props) {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <Link href="/" className={styles.brand}>
-            {site.name}
+            <img src="/arc-logo.svg" alt="" width={36} height={36} />
+            Arciniega
           </Link>
           <nav className={styles.nav} aria-label="Primary">
             <Link href="/#work">Work</Link>
