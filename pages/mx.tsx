@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
-import { Inter } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import WhatsAppCta from "../components/WhatsAppCta";
 import {
@@ -19,6 +19,14 @@ const inter = Inter({
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600"],
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["500", "600"],
+  fallback: ["Georgia", "Times New Roman", "serif"],
+  adjustFontFallback: false,
 });
 
 const serviceJsonLd = {
@@ -155,11 +163,32 @@ function SiteCard({ item }: { item: (typeof mxSites)[number] }) {
 
 export default function MxPage() {
   const heroRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLElement>(null);
+  const footerRef = useRef<HTMLElement>(null);
   const pageRef = useRef<HTMLDivElement>(null);
   const [heroOut, setHeroOut] = useState(false);
+  const [nearEnd, setNearEnd] = useState(false);
   const [revealReady, setRevealReady] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    const previous = {
+      htmlBg: html.style.background,
+      bodyBg: body.style.background,
+      bodyColor: body.style.color,
+    };
+    html.style.background = "#f6f5f2";
+    body.style.background = "#f6f5f2";
+    body.style.color = "#141414";
+    return () => {
+      html.style.background = previous.htmlBg;
+      body.style.background = previous.bodyBg;
+      body.style.color = previous.bodyColor;
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -172,12 +201,24 @@ export default function MxPage() {
     const root = pageRef.current;
     if (!root || reducedMotion) {
       root?.style.setProperty("--scroll", "0");
+      root?.style.setProperty("--footer-progress", "0");
       return;
     }
     let frame = 0;
     const update = () => {
       frame = 0;
       root.style.setProperty("--scroll", `${window.scrollY}`);
+      const footer = footerRef.current;
+      if (!footer) {
+        return;
+      }
+      const rect = footer.getBoundingClientRect();
+      const span = window.innerHeight + rect.height;
+      const progress = Math.min(
+        1,
+        Math.max(0, (window.innerHeight - rect.top) / span)
+      );
+      root.style.setProperty("--footer-progress", progress.toFixed(3));
     };
     const onScroll = () => {
       if (!frame) {
@@ -206,6 +247,21 @@ export default function MxPage() {
         setHeroOut(!entry.isIntersecting);
       },
       { threshold: 0 }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const node = closeRef.current;
+    if (!node) {
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setNearEnd(entry.isIntersecting);
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -12% 0px" }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -249,11 +305,19 @@ export default function MxPage() {
     <div
       ref={pageRef}
       className={`${styles.page} ${revealReady ? styles.revealReady : ""} ${
-        heroOut ? styles.pageSticky : ""
+        heroOut && !nearEnd ? styles.pageSticky : ""
       } ${scrolled ? styles.pageScrolled : ""} ${inter.className}`}
-      style={{ ["--font-sans" as string]: inter.style.fontFamily }}
+      style={{
+        ["--font-sans" as string]: inter.style.fontFamily,
+        ["--font-display" as string]: newsreader.style.fontFamily,
+      }}
     >
       <Head>
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
+        <meta name="theme-color" content="#f6f5f2" />
         <title>{mxSite.title}</title>
         <meta name="description" content={mxSite.description} />
         <link rel="canonical" href={mxSite.url} />
@@ -323,6 +387,7 @@ export default function MxPage() {
             <span className={styles.heroSweep} />
           </div>
           <div className={styles.heroCopy}>
+            <p className={styles.eyebrow}>Diseño y desarrollo web a la medida</p>
             <h1 id="hero-heading">
               Tus clientes entienden lo que ofreces y te escriben
             </h1>
@@ -331,6 +396,20 @@ export default function MxPage() {
               el celular. Ganas una página clara para que te encuentren y te
               contacten.
             </p>
+            <div className={styles.ctaBlock}>
+              <div className={styles.ctaRow}>
+                <WhatsAppCta className={styles.primaryCta} location="hero">
+                  <WhatsAppIcon size={18} />
+                  Escríbeme por WhatsApp
+                </WhatsAppCta>
+                <a className={styles.secondaryCta} href="#sitios">
+                  Ver ejemplos
+                </a>
+              </div>
+              <p className={styles.trustLine}>
+                Respuesta directa por WhatsApp. Sin compromiso.
+              </p>
+            </div>
             <ul className={styles.gainList}>
               <li>Ven tus servicios en un solo enlace, desde el celular.</li>
               <li>Te escriben por WhatsApp sin buscar tu número.</li>
@@ -338,22 +417,6 @@ export default function MxPage() {
               <li>Es a la medida de tu negocio, no una plantilla genérica.</li>
               <li>Facilidad de pago y facturación.</li>
             </ul>
-            <div className={styles.ctaBlock}>
-              <div className={styles.ctaRow}>
-                <WhatsAppCta className={styles.primaryCta} location="hero">
-                  <WhatsAppIcon size={18} />
-                  Escríbeme por WhatsApp
-                  <span className={styles.pulseDot} aria-hidden="true" />
-                </WhatsAppCta>
-                <a className={styles.secondaryCta} href="#sitios">
-                  Ver ejemplos
-                </a>
-              </div>
-              <p className={styles.trustLine}>
-                Si hoy te buscan y no encuentran una página clara, pueden
-                escribirle a otro. Respuesta directa · Sin compromiso.
-              </p>
-            </div>
           </div>
         </section>
 
@@ -369,8 +432,11 @@ export default function MxPage() {
               clientes ven lo que ofreces, lo entienden y te contactan.
             </p>
             <ul className={styles.benefitGrid}>
-              {mxBenefits.map((benefit) => (
+              {mxBenefits.map((benefit, index) => (
                 <li className={styles.benefitCard} key={benefit.title}>
+                  <span className={styles.benefitIndex}>
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
                   <h3>{benefit.title}</h3>
                   <p>{benefit.text}</p>
                 </li>
@@ -434,13 +500,16 @@ export default function MxPage() {
         </div>
       </section>
 
-      <section className={styles.faq} aria-labelledby="faq-heading">
+      <section className={styles.faq} id="faq" aria-labelledby="faq-heading">
         <div className={styles.sectionInner}>
           <h2 id="faq-heading">Preguntas frecuentes</h2>
           <div className={styles.faqList}>
             {mxFaqs.map((item) => (
               <details className={styles.faqItem} key={item.question}>
-                <summary>{item.question}</summary>
+                <summary>
+                  <span>{item.question}</span>
+                  <span className={styles.faqIcon} aria-hidden="true" />
+                </summary>
                 <p>{item.answer}</p>
               </details>
             ))}
@@ -455,7 +524,7 @@ export default function MxPage() {
       >
         <div className={styles.sectionInner}>
           <h2 id="chips-heading" data-reveal="">
-            Escríbeme en un toque
+            Cuéntame qué necesitas
           </h2>
           <div className={styles.chipRow}>
             {mxChips.map((chip) => (
@@ -473,6 +542,7 @@ export default function MxPage() {
       </section>
 
       <section
+        ref={closeRef}
         className={styles.close}
         data-reveal=""
         aria-labelledby="close-heading"
@@ -490,7 +560,11 @@ export default function MxPage() {
         </div>
       </section>
 
-      <footer className={styles.footer}>
+      <footer ref={footerRef} className={styles.footer}>
+        <div className={styles.footerAmbient} aria-hidden="true">
+          <span className={styles.footerDepth} />
+          <span className={styles.footerGrid} />
+        </div>
         <div className={styles.footerInner}>
           <Link className={styles.backLink} href="/">
             Ver portafolio profesional (en inglés)
@@ -501,7 +575,7 @@ export default function MxPage() {
         </div>
       </footer>
 
-      {heroOut ? (
+      {heroOut && !nearEnd ? (
         <div className={styles.stickyBar}>
           <WhatsAppCta className={styles.primaryCta} location="sticky">
             Escríbeme por WhatsApp
