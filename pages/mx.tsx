@@ -7,7 +7,6 @@ import {
   mxAbout,
   mxBenefits,
   mxChips,
-  mxExperience,
   mxFaqs,
   mxSite,
   mxSites,
@@ -324,9 +323,6 @@ export default function MxPage() {
             <span className={styles.heroSweep} />
           </div>
           <div className={styles.heroCopy}>
-            <div className={styles.heroMark} aria-hidden="true">
-              <BrandMark draw={!reducedMotion} />
-            </div>
             <h1 id="hero-heading">
               Tus clientes entienden lo que ofreces y te escriben
             </h1>
@@ -435,18 +431,6 @@ export default function MxPage() {
             <p>{mxAbout.intro}</p>
             <p>{mxAbout.detail}</p>
           </div>
-          <ol className={styles.experienceList}>
-            {mxExperience.map((job) => (
-              <li className={styles.experienceItem} data-reveal="" key={job.company}>
-                <p className={styles.experienceDates}>{job.dates}</p>
-                <div>
-                  <h3>{job.company}</h3>
-                  <p className={styles.experienceRole}>{job.role}</p>
-                  <p>{job.summary}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 

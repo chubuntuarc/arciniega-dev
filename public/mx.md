@@ -26,9 +26,9 @@ Respuesta directa. Sin compromiso. La propuesta incluye alcance, precio y fecha.
 
 ## Ejemplos publicados
 
-- Sola Wood Flowers: https://solawoodflowers.com/
 - Ensō Tower Baja: https://ensotowerbaja.com
 - WeMake: https://wmideas.com
+- Sola Wood Flowers, desarrollo de tienda en línea: https://solawoodflowers.com/
 - Freddy Express: https://paqueteriafreddyexpress.com
 - IFB: https://www.ifbrokers.us
 

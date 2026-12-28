@@ -309,17 +309,6 @@
   transform: translate3d(0, calc(var(--scroll, 0) * -0.06px), 0);
 }
 
-.heroMark {
-  width: 72px;
-  height: 72px;
-  margin-bottom: 1.35rem;
-}
-
-.heroMark .brandMark {
-  width: 72px;
-  height: 72px;
-}
-
 .hero h1 {
   margin: 0;
   max-width: 18ch;
@@ -702,40 +691,6 @@
   color: var(--muted);
 }
 
-.experienceList {
-  display: grid;
-  gap: 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.experienceItem {
-  display: grid;
-  gap: 0.35rem 1.25rem;
-  max-width: 44rem;
-  padding: 1.05rem 0;
-  border-top: 1px solid var(--line);
-}
-
-.experienceItem h3 {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.experienceDates,
-.experienceRole {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-
-.experienceItem p:last-child {
-  margin: 0.35rem 0 0;
-}
-
 .faq {
   padding-top: 4.5rem;
 }
@@ -863,11 +818,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .experienceItem {
-    grid-template-columns: 9.5rem minmax(0, 1fr);
-    align-items: start;
-  }
-
   .siteCard {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 2rem;
@@ -924,17 +874,6 @@
 
   .hero h1 {
     font-size: 1.85rem;
-  }
-
-  .heroMark {
-    width: 44px;
-    height: 44px;
-    margin-bottom: 0.85rem;
-  }
-
-  .heroMark .brandMark {
-    width: 44px;
-    height: 44px;
   }
 
   .lede {

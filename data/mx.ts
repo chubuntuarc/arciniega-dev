@@ -34,14 +34,6 @@ export const mxBenefits = [
 
 export const mxSites = [
   {
-    name: "Sola Wood Flowers",
-    description:
-      "Tienda en línea de flores de madera para bodas. Catálogo por tema, ofertas y compra desde el celular.",
-    image: "/work/sola-wood-flowers.webp",
-    imageAlt: "Página de inicio de Sola Wood Flowers con flores para boda",
-    href: "https://solawoodflowers.com/",
-  },
-  {
     name: "Ensō Tower Baja",
     description:
       "Desarrollo residencial frente al mar en Rosarito. Sitio bilingüe con botón de reserva y acceso por llamada y WhatsApp.",
@@ -56,6 +48,14 @@ export const mxSites = [
     image: "/work/wemake.webp",
     imageAlt: "Página de inicio de WeMake con productos promocionales",
     href: "https://wmideas.com",
+  },
+  {
+    name: "Sola Wood Flowers",
+    description:
+      "Desarrollo de tienda en línea de flores de madera para bodas. Catálogo por tema, ofertas y compra desde el celular.",
+    image: "/work/sola-wood-flowers.webp",
+    imageAlt: "Página de inicio de Sola Wood Flowers con flores para boda",
+    href: "https://solawoodflowers.com/",
   },
   {
     name: "Freddy Express",
@@ -139,44 +139,8 @@ export const mxAbout = {
   intro:
     "Soy Jesús Arciniega. Llevo más de 10 años diseñando y desarrollando sitios web y tiendas en línea. El trato es directo conmigo: me escribes, te cotizo y yo construyo el sitio.",
   detail:
-    "Trabajo desde Chihuahua, México, con negocios en México y equipos remotos. También he trabajado en tiendas de New Era, Gladiator by Whirlpool y We Feed Raw.",
+    "He trabajado en sitios y tiendas para negocios como Sola Wood Flowers, New Era, Gladiator by Whirlpool y We Feed Raw.",
 };
-
-export const mxExperience = [
-  {
-    company: "Sola Wood Flowers",
-    role: "Desarrollador frontend senior",
-    dates: "2023 – actualidad",
-    summary:
-      "Mantengo la tienda en línea y publico mejoras del carrito y del tema.",
-  },
-  {
-    company: "Opus Logica",
-    role: "Ingeniero de software",
-    dates: "2022 – 2023",
-    summary: "Construí una plataforma web y funciones para inversionistas.",
-  },
-  {
-    company: "MagmaLabs",
-    role: "Ingeniero de software senior",
-    dates: "2020 – 2022",
-    summary:
-      "Dirigí la migración de una tienda Shopify Plus. Las cargas quedaron 45% más rápidas.",
-  },
-  {
-    company: "Westmount Solutions",
-    role: "Líder de desarrollo",
-    dates: "2019 – 2020",
-    summary: "Dirigí a 4 desarrolladores en apps y tiendas en línea.",
-  },
-  {
-    company: "Grupo Tomza y Food In The Box",
-    role: "Sistemas internos y liderazgo freelance",
-    dates: "Antes",
-    summary:
-      "Sistemas internos y, después, liderazgo freelance en sitios y tiendas web.",
-  },
-];
 
 export function siteWhatsAppMessage(name: string) {
   return `¡Hola, Jesús! Vi tu página arciniega.dev y quiero un sitio como ${name}.`;
