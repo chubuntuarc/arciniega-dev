@@ -29,7 +29,7 @@ const NavBar: React.FC<NavBarProps> = ({ language, onLanguageChange, translation
   };
 
   const handleWhatsAppClick = () => {
-    const phoneNumber = '+526141561723';
+    const phoneNumber = '+526141578690';
     const messages = {
       en: "Hi! I'm interested in your Shopify development services. Can you help me with my project?",
       es: "¡Hola! Estoy interesado en tus servicios de desarrollo Shopify. ¿Puedes ayudarme con mi proyecto?"

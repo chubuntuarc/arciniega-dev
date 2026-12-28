@@ -3,7 +3,7 @@ import styles from './arco.module.css';
 
 const WhatsAppButton = () => {
   const handleWhatsAppClick = () => {
-    const phoneNumber = '+526141561723';
+    const phoneNumber = '+526141578690';
     const message = encodeURIComponent("Hi! I'm interested in your services. Can you help me?");
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
     

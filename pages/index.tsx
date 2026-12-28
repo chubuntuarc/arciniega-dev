@@ -25,6 +25,8 @@ const personJsonLd = {
   name: site.name,
   url: site.url,
   jobTitle: site.title,
+  description: site.description,
+  telephone: "+526141578690",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Chihuahua",
@@ -59,6 +61,10 @@ const Home = () => {
         <title>{`${site.name} | ${site.title}`}</title>
         <meta name="description" content={site.description} />
         <link rel="canonical" href={site.url} />
+        <link rel="alternate" hrefLang="en" href={site.url} />
+        <link rel="alternate" hrefLang="es-MX" href="https://arciniega.dev/mx" />
+        <link rel="alternate" hrefLang="x-default" href={site.url} />
+        <meta name="is-agentic-site-type" content="business" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={`${site.name} | ${site.title}`} />
         <meta property="og:description" content={site.description} />

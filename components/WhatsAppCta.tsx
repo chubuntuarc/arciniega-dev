@@ -1,6 +1,6 @@
 import { AnchorHTMLAttributes, ReactNode } from "react";
 
-export const WHATSAPP_PHONE = "5216141561723";
+export const WHATSAPP_PHONE = "526141578690";
 export const WHATSAPP_DEFAULT_MESSAGE =
   "¡Hola, Jesús! Vi tu página arciniega.dev y quiero cotizar un sitio web para mi negocio.";
 

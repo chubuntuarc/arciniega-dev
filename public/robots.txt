@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://arciniega.dev/sitemap.xml
+
+# Guía para asistentes: https://arciniega.dev/llms.txt

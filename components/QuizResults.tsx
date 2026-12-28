@@ -264,7 +264,7 @@ const QuizResults = ({ quizData, onRestart }: QuizResultsProps) => {
   const IconComponent = solutionDetails.icon;
 
   // Construir el mensaje de WhatsApp
-  const whatsappNumber = '+526141561723'; // Cambia por tu número real
+  const whatsappNumber = '+526141578690';
   const quizSummary = [
     `Hola, me interesan mas detalles sobre el resultado de mi quiz: ${solutionDetails.title}`,
     `\n\nRespuestas del quiz:`,
