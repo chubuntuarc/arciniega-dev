@@ -85,13 +85,14 @@ const Home = () => {
 
       <header className={styles.header}>
         <div className={styles.headerInner}>
-          <Link href="/" className={styles.brand}>
-            {site.name}
+          <Link href="/" className={styles.brand} aria-label="Arciniega">
+            <img src="/arc-logo.svg" alt="" width={36} height={36} />
           </Link>
           <nav className={styles.nav} aria-label="Primary">
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
+            <Link href="/mx">Sitios web</Link>
           </nav>
         </div>
       </header>

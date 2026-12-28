@@ -10,24 +10,28 @@ import Document, {
 } from "next/document";
 import { CssBaseline } from "@nextui-org/react";
 
-class MyDocument extends Document {
+type DocumentProps = {
+  pathname?: string;
+};
+
+class MyDocument extends Document<DocumentProps> {
   static async getInitialProps(ctx: DocumentContext) {
     const initialProps = await Document.getInitialProps(ctx);
     return {
       ...initialProps,
+      pathname: ctx.pathname,
       styles: React.Children.toArray([initialProps.styles]),
     };
   }
 
   render() {
+    const lang = this.props.pathname === "/mx" ? "es-MX" : "en";
+
     return (
-      <Html lang="en">
+      <Html lang={lang}>
         <Head>
+          <link rel="icon" href="/arc-favicon.svg" type="image/svg+xml" />
           <link rel="icon" href="/arc_favicon.png" />
-          <meta
-            name="description"
-            content="Senior Frontend and Full-stack Software Engineer in Chihuahua, Mexico. Shopify, React, Next.js, and TypeScript."
-          />
           {CssBaseline.flush()}
         </Head>
         <body>

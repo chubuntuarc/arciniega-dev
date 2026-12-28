@@ -1,11 +1,17 @@
 .page {
   --bg: #fafaf7;
   --ink: #111111;
-  --muted: #5a5a55;
-  --line: #e4e4de;
-  --accent: #1b4d3e;
-  --accent-hover: #14382d;
-  --focus: #1b4d3e;
+  --muted: #4f5b59;
+  --line: #c6e7e3;
+  --brand-teal: #00bca6;
+  --accent: #007a6c;
+  --accent-hover: #00665a;
+  --accent-active: #00473f;
+  --focus: #007a6c;
+  --surface: #eefcfa;
+  --border-control: #3d8f85;
+  --badge-bg: #d4f7f3;
+  --badge-ink: #00473f;
   --max: 72rem;
   --gutter: 1.25rem;
 
@@ -95,11 +101,20 @@
 .brand {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
   color: var(--ink);
   font-weight: 600;
   letter-spacing: -0.02em;
   text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
 }
 
 .nav {
@@ -215,7 +230,7 @@
 }
 
 .secondaryCta {
-  border: 1px solid var(--ink);
+  border: 1px solid var(--border-control);
   color: var(--ink);
   background: transparent;
 }
@@ -331,7 +346,7 @@
   font-weight: 600;
   letter-spacing: -0.03em;
   line-height: 28px;
-  opacity: 0.6;
+  opacity: 1;
   filter: grayscale(1);
 }
 
@@ -526,6 +541,9 @@
 }
 
 .siteNote a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.18em;
@@ -689,6 +707,11 @@
 @media (min-width: 720px) {
   .page {
     --gutter: 2rem;
+  }
+
+  .brand img {
+    width: 36px;
+    height: 36px;
   }
 
   .job {

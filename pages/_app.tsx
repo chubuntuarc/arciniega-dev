@@ -1,7 +1,9 @@
 import { AppProps } from "next/app";
 import { createTheme, NextUIProvider } from "@nextui-org/react";
 import { Inter } from "next/font/google";
+import { useRouter } from "next/router";
 import Script from "next/script";
+import { useEffect } from "react";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -10,6 +12,12 @@ const inter = Inter({
 });
 
 function MyApp({ Component, pageProps }: AppProps) {
+  const router = useRouter();
+
+  useEffect(() => {
+    document.documentElement.lang = router.pathname === "/mx" ? "es-MX" : "en";
+  }, [router.pathname]);
+
   const theme = createTheme({
     type: "dark", // it could be "light" or "dark"
     theme: {
