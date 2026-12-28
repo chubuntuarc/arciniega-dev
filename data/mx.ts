@@ -28,7 +28,7 @@ export const mxBenefits = [
   },
   {
     title: "Facilidad de pago y facturación",
-    text: "Ofrezco facilidad de pago y facturación, para que contratar el sitio sea más sencillo.",
+    text: "Hay facilidad de pago y se puede facturar. Cómo se paga y cómo se factura queda escrito en la propuesta.",
   },
 ];
 
@@ -52,9 +52,9 @@ export const mxSites = [
   {
     name: "Sola Wood Flowers",
     description:
-      "Desarrollo de tienda en línea de flores de madera para bodas. Catálogo por tema, ofertas y compra desde el celular.",
+      "Desarrollo de tienda en línea de flores de madera para bodas. El catálogo de productos, con filtros y compra, está en inglés.",
     image: "/work/sola-wood-flowers.webp",
-    imageAlt: "Página de inicio de Sola Wood Flowers con flores para boda",
+    imageAlt: "Catálogo de productos de la tienda en línea de Sola Wood Flowers",
     href: "https://solawoodflowers.com/",
   },
   {
@@ -87,12 +87,6 @@ export const mxChips = [
     location: "chip-catalogo",
     message:
       "¡Hola, Jesús! Vi arciniega.dev y quiero un catálogo digital para mi negocio.",
-  },
-  {
-    label: "Sitio para mi negocio",
-    location: "chip-negocio",
-    message:
-      "¡Hola, Jesús! Vi arciniega.dev y quiero cotizar un sitio web para mi negocio.",
   },
   {
     label: "Renovar mi página actual",

@@ -2,7 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import { Petrona, Source_Sans_3 } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
-import WhatsAppCta from "../components/WhatsAppCta";
+import WhatsAppCta, { WHATSAPP_PHONE } from "../components/WhatsAppCta";
 import {
   mxAbout,
   mxBenefits,
@@ -58,7 +58,7 @@ const visibleFaqs = [
   {
     question: "¿Hay facilidad de pago y facturación?",
     answer:
-      "Sí. El precio depende de las páginas y las funciones, y los detalles quedan en la propuesta.",
+      "Sí. Hay facilidad de pago y se puede facturar. El precio depende de las páginas y las funciones. Cómo se paga, cómo se factura, el alcance y la fecha quedan escritos en la propuesta.",
   },
   {
     question: "¿Cómo empiezo?",
@@ -167,6 +167,7 @@ function SiteCard({ item }: { item: (typeof mxSites)[number] }) {
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
+            aria-label={`Ver sitio de ${item.name}, se abre en otra pestaña`}
           >
             Ver sitio
           </a>
@@ -335,8 +336,9 @@ export default function MxPage() {
             <BrandMark draw={!reducedMotion} />
           </Link>
           <nav className={styles.nav} aria-label="Secciones de la página">
-            <a href="#beneficios">Cómo ayuda</a>
             <a href="#sitios">Ejemplos</a>
+            <a href="#beneficios">Cómo ayuda</a>
+            <a href="#proceso">Proceso</a>
             <a href="#contacto">Contacto</a>
           </nav>
           <WhatsAppCta className={styles.headerCta} location="header">
@@ -353,14 +355,13 @@ export default function MxPage() {
           aria-labelledby="hero-heading"
         >
           <div className={styles.heroCopy}>
-            <p className={styles.eyebrow}>Diseño y desarrollo web a la medida</p>
             <h1 id="hero-heading">
               Tus clientes entienden lo que ofreces y te escriben
             </h1>
             <p className={styles.lede}>
-              Te hago un catálogo digital profesional, rápido y fácil de usar en
-              el celular. Ganas una página clara para que te encuentren y te
-              contacten.
+              Un catálogo digital es una página clara con lo que ofreces, para
+              que tus clientes te encuentren y te escriban. Te la hago
+              profesional, rápida y fácil de usar en el celular.
             </p>
             <div className={styles.ctaBlock}>
               <div className={styles.ctaRow}>
@@ -381,9 +382,18 @@ export default function MxPage() {
               <li>Te escriben por WhatsApp sin buscar tu número.</li>
               <li>Queda preparado para Google y para asistentes como ChatGPT.</li>
               <li>Es a la medida de tu negocio, no una plantilla genérica.</li>
-              <li>Facilidad de pago y facturación.</li>
+              <li>Hay facilidad de pago y se puede facturar.</li>
             </ul>
           </div>
+          <a className={styles.heroProof} href="#sitios">
+            <img
+              src="/work/wemake.webp"
+              alt="Página de inicio de WeMake, con botón para cotizar por WhatsApp"
+              width={1280}
+              height={800}
+            />
+            <span>WeMake, un sitio ya publicado</span>
+          </a>
         </section>
 
         <section
@@ -430,20 +440,26 @@ export default function MxPage() {
         aria-labelledby="proceso-heading"
       >
         <div className={styles.sectionInner}>
-          <h2 id="proceso-heading">Tres pasos, y el precio queda por escrito</h2>
+          <h2 id="proceso-heading">Tres pasos. El precio llega por escrito en la propuesta</h2>
           <ol className={styles.steps}>
             {mxSteps.map((step) => (
               <li key={step}>{step}</li>
             ))}
           </ol>
           <p className={styles.procesoNote}>
-            ¿Hay facilidad de pago y facturación? Sí. El precio depende de las
-            páginas y las funciones, y los detalles quedan en la propuesta.
+            ¿Hay facilidad de pago y facturación? Sí. Hay facilidad de pago y se
+            puede facturar. El precio depende de las páginas y las funciones.
+            Cómo se paga, cómo se factura, el alcance y la fecha quedan escritos
+            en la propuesta.
           </p>
+          <WhatsAppCta className={styles.primaryCta} location="proceso">
+            <WhatsAppIcon size={18} />
+            Escríbeme por WhatsApp
+          </WhatsAppCta>
         </div>
       </section>
 
-      <section className={styles.about} aria-labelledby="about-heading">
+      <section className={styles.about} id="quien" aria-labelledby="about-heading">
         <div className={styles.sectionInner}>
           <h2 id="about-heading">Jesús Arciniega</h2>
           <div className={styles.aboutCopy}>
@@ -463,8 +479,18 @@ export default function MxPage() {
           <h2 id="close-heading">La propuesta llega con alcance, precio y fecha</h2>
           <p>
             ¿Cómo empiezo? Me escribes, me cuentas del negocio y te respondo con
-            eso. Si ya tienes página, dime qué no está funcionando.
+            alcance, precio y fecha. Hay facilidad de pago y se puede facturar;
+            esas condiciones también quedan en la propuesta. Si ya tienes
+            página, dime qué no está funcionando.
           </p>
+          <p className={styles.phoneLine}>
+            Si WhatsApp no abre, llama o escribe al{" "}
+            <a href={`tel:+${WHATSAPP_PHONE}`}>+52 614 157 8690</a>.
+          </p>
+          <WhatsAppCta className={styles.brandCta} location="cierre">
+            <WhatsAppIcon size={18} />
+            Escríbeme por WhatsApp
+          </WhatsAppCta>
           <div className={styles.chipRow}>
             {mxChips.map((chip) => (
               <WhatsAppCta
@@ -477,9 +503,6 @@ export default function MxPage() {
               </WhatsAppCta>
             ))}
           </div>
-          <WhatsAppCta className={styles.brandCta} location="cierre">
-            Escríbeme por WhatsApp
-          </WhatsAppCta>
         </div>
       </section>
 
@@ -491,12 +514,16 @@ export default function MxPage() {
           <Link className={styles.backLink} href="/privacidad">
             Aviso de privacidad
           </Link>
+          <a className={styles.backLink} href={`tel:+${WHATSAPP_PHONE}`}>
+            +52 614 157 8690
+          </a>
         </div>
       </footer>
 
       {heroOut && !nearEnd ? (
         <div className={styles.stickyBar}>
           <WhatsAppCta className={styles.primaryCta} location="sticky">
+            <WhatsAppIcon size={18} />
             Escríbeme por WhatsApp
           </WhatsAppCta>
         </div>
