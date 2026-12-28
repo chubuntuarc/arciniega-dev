@@ -8,7 +8,7 @@ const MeshGradient = dynamic(
   { ssr: false }
 );
 
-const SHADER_COLORS = ["#FAFAF7", "#EEFCFA", "#D4F7F3", "#00BCA6"];
+const SHADER_COLORS = ["#FAFAF7", "#D4F7F3", "#00BCA6", "#007A6C"];
 
 type HeroShaderProps = {
   reducedMotion: boolean;
@@ -67,7 +67,7 @@ export default function HeroShader({ reducedMotion }: HeroShaderProps) {
   }, [compact, reducedMotion]);
 
   const showShader = mounted && !reducedMotion;
-  const speed = inView ? (compact ? 0.12 : 0.2) : 0;
+  const speed = inView ? (compact ? 0.38 : 0.62) : 0;
 
   return (
     <div ref={layerRef} className={styles.heroShader} aria-hidden="true">
@@ -81,10 +81,10 @@ export default function HeroShader({ reducedMotion }: HeroShaderProps) {
         >
           <MeshGradient
             colors={SHADER_COLORS}
-            distortion={0.42}
-            swirl={0.18}
-            grainMixer={0.08}
-            grainOverlay={0.04}
+            distortion={0.78}
+            swirl={0.46}
+            grainMixer={0.12}
+            grainOverlay={0.03}
             speed={speed}
             minPixelRatio={1}
             maxPixelCount={compact ? 720 * 1280 : 1440 * 900}

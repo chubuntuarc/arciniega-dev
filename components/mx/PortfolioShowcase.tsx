@@ -40,13 +40,17 @@ function ShowcaseCard({
 }) {
   const cardRef = useRef<HTMLElement>(null);
   const distance = useMotionValue(0);
-  const scale = useSpring(useTransform(distance, [0, 1], [1, 0.9]), {
-    stiffness: 240,
-    damping: 28,
+  const scale = useSpring(useTransform(distance, [0, 1], [1, 0.78]), {
+    stiffness: 220,
+    damping: 26,
   });
-  const y = useSpring(useTransform(distance, [0, 1], [0, 16]), {
-    stiffness: 240,
-    damping: 28,
+  const y = useSpring(useTransform(distance, [0, 1], [0, 36]), {
+    stiffness: 220,
+    damping: 26,
+  });
+  const opacity = useSpring(useTransform(distance, [0, 1], [1, 0.55]), {
+    stiffness: 220,
+    damping: 26,
   });
   const { scrollX } = useScroll({ container: scrollerRef, axis: "x" });
 
@@ -79,7 +83,7 @@ function ShowcaseCard({
     <motion.article
       ref={cardRef}
       className={styles.showcaseCard}
-      style={reducedMotion ? undefined : { scale, y }}
+      style={reducedMotion ? undefined : { scale, y, opacity }}
     >
       <button
         type="button"
