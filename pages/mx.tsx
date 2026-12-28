@@ -68,64 +68,58 @@ function usePrefersReducedMotion() {
   return reduced;
 }
 
-function HeroVisual() {
-  const reducedMotion = usePrefersReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const shown = reducedMotion ? 0 : index;
-  const active = mxSites[shown];
-
-  useEffect(() => {
-    if (reducedMotion || paused) {
-      return;
-    }
-    const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % mxSites.length);
-    }, 3500);
-    return () => window.clearInterval(timer);
-  }, [paused, reducedMotion]);
+function SiteCard({
+  item,
+  duplicate = false,
+}: {
+  item: (typeof mxSites)[number];
+  duplicate?: boolean;
+}) {
+  const hiddenTab = duplicate ? -1 : undefined;
 
   return (
-    <div
-      className={`${styles.heroVisual} ${styles.heroEnterVisual}`}
-      tabIndex={0}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+    <li
+      className={styles.siteCard}
+      data-reveal={duplicate ? undefined : ""}
     >
-      {mxSites.map((item, slideIndex) => (
+      <a
+        className={styles.siteMedia}
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Ver sitio de ${item.name}`}
+        tabIndex={hiddenTab}
+      >
         <img
-          key={item.name}
-          className={`${styles.heroSlide} ${
-            slideIndex === shown ? styles.heroSlideActive : ""
-          }`}
           src={item.image}
-          alt={slideIndex === shown ? item.imageAlt : ""}
+          alt={duplicate ? "" : item.imageAlt}
           width={1280}
           height={800}
-          fetchPriority={slideIndex === 0 ? "high" : "low"}
-          loading={slideIndex === 0 ? "eager" : "lazy"}
+          loading="lazy"
         />
-      ))}
-      <div className={styles.heroVisualMeta}>
-        <p className={styles.heroCaption}>{active.name}</p>
-        <div className={styles.heroDots} aria-label="Sitios publicados">
-          {mxSites.map((item, slideIndex) => (
-            <button
-              key={item.name}
-              type="button"
-              className={`${styles.heroDot} ${
-                slideIndex === shown ? styles.heroDotActive : ""
-              }`}
-              aria-label={`Ver ${item.name}`}
-              aria-current={slideIndex === shown ? "true" : undefined}
-              onClick={() => setIndex(slideIndex)}
-            />
-          ))}
-        </div>
+      </a>
+      <h3>{item.name}</h3>
+      <p className={styles.siteDesc}>{item.description}</p>
+      <div className={styles.siteActions}>
+        <WhatsAppCta
+          className={styles.cardPrimary}
+          location={`sitios-${item.name}`}
+          message={siteWhatsAppMessage(item.name)}
+          tabIndex={hiddenTab}
+        >
+          Quiero un sitio así
+        </WhatsAppCta>
+        <a
+          className={styles.cardSecondary}
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          tabIndex={hiddenTab}
+        >
+          Ver sitio ↗
+        </a>
       </div>
-    </div>
+    </li>
   );
 }
 
@@ -235,8 +229,14 @@ export default function MxPage() {
           className={styles.hero}
           aria-labelledby="hero-heading"
         >
+          <div className={styles.heroAmbient} aria-hidden="true">
+            <span className={`${styles.heroOrb} ${styles.heroOrbA}`} />
+            <span className={`${styles.heroOrb} ${styles.heroOrbB}`} />
+            <span className={`${styles.heroOrb} ${styles.heroOrbC}`} />
+            <span className={styles.heroGrid} />
+            <span className={styles.heroSweep} />
+          </div>
           <div className={styles.heroCopy}>
-            <p className={styles.kicker}>México</p>
             <h1 id="hero-heading" className={styles.heroEnterHeading}>
               Sitios web para tu negocio, con contacto directo por WhatsApp
             </h1>
@@ -262,7 +262,6 @@ export default function MxPage() {
               </p>
             </div>
           </div>
-          <HeroVisual />
         </section>
 
         <section
@@ -274,46 +273,23 @@ export default function MxPage() {
           <p className={styles.sectionLead}>
             Sitios realizados con Black Tiger Partners.
           </p>
-          <ul className={styles.siteGrid}>
-            {mxSites.map((item) => (
-              <li className={styles.siteCard} data-reveal="" key={item.name}>
-                <a
-                  className={styles.siteMedia}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Ver sitio de ${item.name}`}
-                >
-                  <img
-                    src={item.image}
-                    alt={item.imageAlt}
-                    width={1280}
-                    height={800}
-                    loading="lazy"
-                  />
-                </a>
-                <h3>{item.name}</h3>
-                <p className={styles.siteDesc}>{item.description}</p>
-                <div className={styles.siteActions}>
-                  <WhatsAppCta
-                    className={styles.cardPrimary}
-                    location={`sitios-${item.name}`}
-                    message={siteWhatsAppMessage(item.name)}
-                  >
-                    Quiero un sitio así
-                  </WhatsAppCta>
-                  <a
-                    className={styles.cardSecondary}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Ver sitio ↗
-                  </a>
-                </div>
-              </li>
-            ))}
-          </ul>
+          <div className={styles.siteMarquee}>
+            <div className={styles.siteTrack}>
+              <ul className={styles.siteRow}>
+                {mxSites.map((item) => (
+                  <SiteCard item={item} key={item.name} />
+                ))}
+              </ul>
+              <ul
+                className={`${styles.siteRow} ${styles.siteRowClone}`}
+                aria-hidden="true"
+              >
+                {mxSites.map((item) => (
+                  <SiteCard duplicate item={item} key={`clone-${item.name}`} />
+                ))}
+              </ul>
+            </div>
+          </div>
         </section>
       </main>
 
