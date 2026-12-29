@@ -614,9 +614,29 @@
   cursor: pointer;
 }
 
+.showcaseNav,
+.dialogClose,
+.cardPrimary,
+.cardSecondary,
+.showcaseOpen {
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
 .showcaseNav:hover,
 .dialogClose:hover {
   border-color: var(--ink);
+}
+
+.showcaseNav:active,
+.dialogClose:active,
+.cardPrimary:active,
+.showcaseOpen:active {
+  transform: translateY(1px);
+}
+
+.cardPrimary:active {
+  background: var(--accent-active);
+  border-color: var(--accent-active);
 }
 
 .showcaseScroller {
@@ -637,7 +657,7 @@
   flex: 0 0 min(82vw, 22.5rem);
   scroll-snap-align: center;
   display: grid;
-  gap: 0.85rem;
+  gap: 1.1rem;
   padding: 0;
   background: transparent;
   border: 0;
@@ -666,7 +686,7 @@
   object-fit: cover;
   object-position: top center;
   background: var(--badge-bg);
-  box-shadow: 0 18px 40px rgba(0, 71, 63, 0.16);
+  border: 1px solid var(--line);
 }
 
 .showcaseName,
@@ -1474,8 +1494,20 @@
 
   .heroShaderCanvas,
   .header,
+  .showcaseNav,
+  .dialogClose,
+  .cardPrimary,
+  .cardSecondary,
+  .showcaseOpen,
   .revealReady [data-reveal] {
     transition: none;
+  }
+
+  .showcaseNav:active,
+  .dialogClose:active,
+  .cardPrimary:active,
+  .showcaseOpen:active {
+    transform: none;
   }
 
   .revealReady [data-reveal],
