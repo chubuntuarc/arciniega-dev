@@ -27,6 +27,35 @@ type PortfolioShowcaseProps = {
   reducedMotion: boolean;
 };
 
+function SiteActions({
+  item,
+  location,
+}: {
+  item: Site;
+  location: string;
+}) {
+  return (
+    <div className={styles.siteActions}>
+      <WhatsAppCta
+        className={styles.cardPrimary}
+        location={location}
+        message={siteWhatsAppMessage(item.name)}
+      >
+        Quiero un sitio así
+      </WhatsAppCta>
+      <a
+        className={styles.cardSecondary}
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Ver sitio de ${item.name}, se abre en otra pestaña`}
+      >
+        Ver sitio
+      </a>
+    </div>
+  );
+}
+
 function ShowcaseCard({
   item,
   scrollerRef,
@@ -101,24 +130,7 @@ function ShowcaseCard({
         <span className={styles.showcaseName}>{item.name}</span>
         <span className={styles.showcaseDesc}>{item.description}</span>
       </button>
-      <div className={styles.siteActions}>
-        <WhatsAppCta
-          className={styles.cardPrimary}
-          location={`sitios-${item.name}`}
-          message={siteWhatsAppMessage(item.name)}
-        >
-          Quiero un sitio así
-        </WhatsAppCta>
-        <a
-          className={styles.cardSecondary}
-          href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Ver sitio de ${item.name}, se abre en otra pestaña`}
-        >
-          Ver sitio
-        </a>
-      </div>
+      <SiteActions item={item} location={`sitios-${item.name}`} />
     </motion.article>
   );
 }
@@ -221,24 +233,7 @@ function ProjectDialog({
         <div className={styles.dialogCopy}>
           <h3 id={titleId}>{item.name}</h3>
           <p>{item.description}</p>
-          <div className={styles.siteActions}>
-            <WhatsAppCta
-              className={styles.cardPrimary}
-              location={`dialog-${item.name}`}
-              message={siteWhatsAppMessage(item.name)}
-            >
-              Quiero un sitio así
-            </WhatsAppCta>
-            <a
-              className={styles.cardSecondary}
-              href={item.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Ver sitio de ${item.name}, se abre en otra pestaña`}
-            >
-              Ver sitio
-            </a>
-          </div>
+          <SiteActions item={item} location={`dialog-${item.name}`} />
         </div>
       </motion.div>
     </motion.div>
