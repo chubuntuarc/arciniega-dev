@@ -37,8 +37,11 @@ dimensión no aplicó en la sesión, márcala `— n/a` en una línea y sigue.
   apuntan a otra ruta/OS, márcalo `❌` — no está corriendo.
 - **Tokens** — ¿se leyó de más (archivos enteros vs rangos), se re-derivó lo ya
   sabido, faltó `/compact` al 60% o antes de subagentes? ¿Búsquedas redundantes?
-- **GitHub** — commits (Conventional Commits en inglés, ver AGENTS.md), tamaño del diff,
-  branch correcto (no `main` directo), PRs, `git add assets/` completo tras build.
+- **GitHub** — commits (Conventional Commits en inglés: si existe `AGENTS.md`, síguelo;
+  si no, exige el prefijo `feat:`, `fix:` o `chore:`), tamaño del diff,
+  branch correcto (no `main` directo), PRs, y solo si el proyecto tiene un
+  directorio `assets/` que el build regenera: `git add assets/` completo tras build
+  (si no aplica, `— n/a`).
 - **Camino que no debiste tomar** — pasos en falso, retrabajos, rabbit holes,
   soluciones abandonadas. Qué señal temprana los habría evitado.
 
@@ -68,15 +71,27 @@ dimensión no aplicó en la sesión, márcala `— n/a` en una línea y sigue.
 
 **Trazabilidad / QA**
 - **Registro de archivos tocados** — ¿hay lista clara de archivos modificados para
-  que QA sepa qué probar? (revisa `git status` / diff de la sesión).
+  que QA sepa qué probar? Incluye cambios committed, staged y unstaged desde el
+  inicio de la sesión, no solo el `git status` actual.
 
 ## Cómo recolectar evidencia
 
 ```bash
-git status --short                    # archivos tocados esta sesión
-git diff --stat                       # tamaño del cambio
+git status --short                    # cambios sin commit
+git diff --stat                       # diff unstaged
+git diff --cached --stat              # diff staged
 git log --oneline -5                  # commits recientes
 git branch --show-current             # branch (¿no es main?)
+```
+
+Si la sesión ya hizo commits, toma la revisión de inicio de sesión (el commit
+base de la rama, o el que el hilo marque como inicio) y lista todos los archivos
+cambiados desde ahí:
+
+```bash
+git diff --name-only <inicio-de-sesion>...HEAD
+git diff --name-only
+git diff --cached --name-only
 ```
 
 - Para skills/agentes/MCP/tokens: revisa el hilo de la sesión (qué tools se
